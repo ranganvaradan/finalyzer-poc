@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
 
 def _detect_project_root() -> Path:
     """Locate repo root (the dir containing 'data/'). Falls back to CWD in installed envs."""
@@ -13,7 +15,6 @@ def _detect_project_root() -> Path:
         if (parent / "data" / "taxonomy.csv").exists():
             return parent
     # Installed package fallback: honour $PROJECT_ROOT or CWD.
-    import os
     env_root = os.environ.get("PROJECT_ROOT")
     if env_root and (Path(env_root) / "data" / "taxonomy.csv").exists():
         return Path(env_root)
