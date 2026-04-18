@@ -198,6 +198,9 @@ def load_ntb(entity_code: str, period_code: str, yaml_name: str = "tvs_ntb_mar25
         ent = s.query(Entity).filter_by(code=entity_code).one()
         per = s.query(Period).filter_by(entity_id=ent.id, code=period_code).one()
 
+        # Idempotent: clear existing NTB facts for this entity/period before re-inserting.
+        s.query(NTBFact).filter_by(entity_id=ent.id, period_id=per.id).delete()
+
         # PPE movement
         for ac in data.get("ppe_movement", {}).get("asset_classes", []):
             consol = ac["consol_gross"]

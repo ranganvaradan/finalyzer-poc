@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
+from .config import settings
 from .pipeline import bootstrap, run_onboarding, run_period
 
 app = FastAPI(title="Finalyzer POC API", version="0.1.0")
@@ -40,7 +40,7 @@ def run_endpoint(entity: str, period: str) -> dict:
 
 @app.get("/output/{entity}/{period}")
 def get_output(entity: str, period: str) -> dict:
-    path = Path("out") / f"{entity}_{period}_output.json"
+    path = settings.output_dir / f"{entity}_{period}_output.json"
     if not path.exists():
         raise HTTPException(404, f"No output for {entity}/{period} — run first.")
     return json.loads(path.read_text())

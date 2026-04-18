@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 import typer
 from rich.console import Console
 from rich.table import Table
 
+from .config import settings
 from .pipeline import bootstrap, run_onboarding, run_period
 
 app = typer.Typer(help="Finalyzer POC CLI — seed, onboard, run period.")
@@ -43,13 +43,13 @@ def run_period_cmd(entity: str = "TVS", period: str = "Mar25") -> None:
     console.print(f"Quality: {out['quality']['passed']}/{out['quality']['total']} checks PASSED")
     console.print(f"LLM: {out['llm_summary']['total_calls']} calls, "
                   f"{out['llm_summary']['total_tokens_in']}/{out['llm_summary']['total_tokens_out']} tokens")
-    console.print(f"Outputs: out/{entity}_{period}_output.json + .xlsx")
+    console.print(f"Outputs: {settings.output_dir}/{entity}_{period}_output.json + .xlsx")
 
 
 @app.command()
 def show(entity: str = "TVS", period: str = "Mar25", note: int = 2) -> None:
     """Print a note from the latest output JSON."""
-    path = Path("out") / f"{entity}_{period}_output.json"
+    path = settings.output_dir / f"{entity}_{period}_output.json"
     if not path.exists():
         console.print("[red]Run first:[/red] finalyzer-lite run-period")
         raise typer.Exit(code=1)

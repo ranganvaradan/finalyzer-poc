@@ -137,11 +137,16 @@ class LearningOrchestrator(BaseAgent):
                     note_no=note_no,
                     shape_json={"shape": shape_key},
                 ))
-            # Narrative templates
-            for tmpl_key, tmpl in [
-                ("ppe_policy", "Property plant and equipment is stated at cost less accumulated depreciation and impairment losses..."),
-                ("tr_policy", "Trade receivables are initially measured at transaction price and subsequently at amortised cost, net of ECL as per Ind AS 109."),
-                ("borrow_policy", "Borrowings are measured at amortised cost using the effective interest method."),
+            # Narrative templates (idempotent via merge on template_key)
+            for note_no, tmpl_key, tmpl in [
+                (2, "ppe_policy", "Property plant and equipment is stated at cost less accumulated depreciation and impairment losses..."),
+                (7, "tr_policy", "Trade receivables are initially measured at transaction price and subsequently at amortised cost, net of ECL as per Ind AS 109."),
+                (14, "borrow_policy", "Borrowings are measured at amortised cost using the effective interest method."),
             ]:
-                s.add(NarrativeTemplate(note_no=2, template_key=tmpl_key, template=tmpl))
+                existing = s.query(NarrativeTemplate).filter_by(template_key=tmpl_key).first()
+                if existing:
+                    existing.note_no = note_no
+                    existing.template = tmpl
+                else:
+                    s.add(NarrativeTemplate(note_no=note_no, template_key=tmpl_key, template=tmpl))
         return {"patterns_saved": 4, "templates_saved": 3, "_confidence": 1.0}
