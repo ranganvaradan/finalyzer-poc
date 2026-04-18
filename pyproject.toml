@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finalyzer-poc"
+version = "0.1.0"
+description = "Finalyzer-Lite — end-to-end agentic POC for Ind AS financial-statement automation"
+authors = [{name = "Finalyzer Team"}]
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "sqlalchemy>=2.0",
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+    "typer>=0.9",
+    "rich>=13.7",
+    "anthropic>=0.25",
+    "jsonschema>=4.21",
+    "pyyaml>=6.0",
+    "openpyxl>=3.1",
+    "python-multipart>=0.0.9",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.3",
+    "mypy>=1.9",
+]
+postgres = [
+    "psycopg2-binary>=2.9",
+]
+
+[project.scripts]
+finalyzer-lite = "finalyzer.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["backend/src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+exclude = [".venv", "build", "dist"]
+
+[tool.ruff.lint]
+select = ["E","F","W","I","UP","B","N","SIM","RUF"]
+ignore = ["E501","E741","RUF001","RUF002","RUF003","B008","N802","N803","N806","UP035","UP006","SIM108","SIM117"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

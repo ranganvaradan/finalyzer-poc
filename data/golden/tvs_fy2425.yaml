@@ -1,0 +1,121 @@
+# Golden Dataset — TVS Motors Standalone FY24-25 (31-Mar-2025).
+# Source: Official Financial Statements (2.1 TVS Motors Standalone FS.xlsx).
+# The POC's golden-dataset regression test asserts these values ±0.01 Cr.
+# All values in Rs Crores unless otherwise noted.
+
+entity: TVS
+entity_name: "TVS Motor Company Limited"
+period: Mar25
+currency: INR
+scale: crore
+
+# ----------------------------------------------------------------------
+# Note 2 — Property, Plant & Equipment
+# ----------------------------------------------------------------------
+note_2_ppe:
+  net_ppe_fy25: 3880.22
+  net_ppe_fy24: 3442.18
+  cwip_fy25: 642.04
+  cwip_fy24: 329.73
+  intangibles_fy25: 466.14
+  intangibles_under_dev_fy25: 596.78
+  total_depreciation_fy25: 551.02
+  gross_block_closing: 8505.25
+  accumulated_depreciation_closing: 4625.03
+  net_by_class_fy25:
+    Land: 520.41
+    Buildings: 703.01
+    "Plant & Machinery": 1945.10
+    "Furniture & Fixtures": 81.94
+    Vehicles: 271.29
+    "Office Equipment": 86.74
+    "Right of Use Asset": 271.73
+
+# ----------------------------------------------------------------------
+# Note 7 — Trade Receivables
+# ----------------------------------------------------------------------
+note_7_trade_receivables:
+  gross_fy25: 1309.66
+  allowance_fy25: 29.60
+  net_fy25: 1280.06
+  net_fy24: 1302.14
+  undisputed_good_total: 1280.06
+  disputed_impaired_total: 29.60
+
+# ----------------------------------------------------------------------
+# Note 14 + 17 — Borrowings
+# ----------------------------------------------------------------------
+note_14_borrowings:
+  long_term_fy25: 834.51
+  long_term_fy24: 986.91
+  short_term_fy25: 900.43
+  short_term_fy24: 526.53
+  total_fy25: 1734.94
+  total_fy24: 1513.44
+
+# ----------------------------------------------------------------------
+# Schedule III 2022 — Key Financial Ratios (tolerance ±0.0005 absolute)
+# ----------------------------------------------------------------------
+sch_iii_ratios:
+  current_ratio_fy25: 0.6015
+  current_ratio_fy24: 0.6384
+  debt_equity_fy25: 0.1451
+  debt_equity_fy24: 0.1329
+  dscr_fy25: 5.3598
+  dscr_fy24: 2.5219
+  roe_fy25: 0.3068
+  roe_fy24: 0.3023
+  inventory_turnover_fy25: 16.6382
+  inventory_turnover_fy24: 17.9728
+  debtors_turnover_fy25: 28.0779
+  debtors_turnover_fy24: 27.8565
+  payables_turnover_fy25: 5.2951
+  payables_turnover_fy24: 5.7702
+  net_capital_turnover_fy25: -10.7655
+  net_profit_ratio_fy25: 0.0748
+  net_profit_ratio_fy24: 0.0656
+  roce_fy25: 0.3156
+  roce_fy24: 0.3141
+
+# ----------------------------------------------------------------------
+# Headline Balance Sheet totals (for tie checks)
+# ----------------------------------------------------------------------
+balance_sheet:
+  total_assets_fy25: 19962.89
+  total_assets_fy24: 16062.24
+  total_equity_fy25: 9936.65
+  total_liabilities_fy25: 10026.24
+  non_current_assets_fy25: 14881.02
+  current_assets_fy25: 5081.87
+  non_current_liabilities_fy25: 1577.00
+  current_liabilities_fy25: 8449.24
+
+profit_and_loss:
+  revenue_fy25: 36251.32
+  other_income_fy25: 58.01
+  total_expenses_fy25: 32680.54
+  pbt_fy25: 3628.79
+  total_tax_fy25: 918.25
+  profit_for_year_fy25: 2710.54
+  eps_fy25: 57.05
+  finance_costs_fy25: 138.66
+  depreciation_fy25: 744.60
+
+# ----------------------------------------------------------------------
+# Arithmetic tie-ups the Quality Orchestrator must assert PASS
+# ----------------------------------------------------------------------
+tie_ups:
+  - name: "BS tie: Total assets = Total equity + Total liabilities"
+    lhs: 19962.89
+    rhs_formula: "equity + liabilities"
+    tolerance: 0.01
+  - name: "PPE tie: Opening + Additions - Disposals = Closing (gross block)"
+    tolerance: 0.01
+  - name: "PPE tie: Opening AD + Dep - Withdrawn = Closing AD"
+    tolerance: 0.01
+  - name: "TR tie: Ageing bucket sum = Gross TR"
+    expected: 1309.66
+    tolerance: 0.01
+  - name: "Borrowings tie: sum of loan-level CV = Total Borrowings"
+    expected: 1734.94
+    tolerance: 0.01

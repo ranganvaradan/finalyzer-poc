@@ -1,0 +1,273 @@
+# Non-Trial-Balance (NTB) data uploads for TVS Motors FY24-25.
+# These feed the domain/primitive agents for disclosure-specific structures
+# that are not in the TB (movement, ageing, maturity, FV hierarchy, etc.)
+
+# ======================================================================
+# PPE Movement Schedule (Note 2)  — Asset Domain Agent → Movement Primitive
+# ======================================================================
+ppe_movement:
+  period_label: "FY2024-25"
+  unit: "Rs. Crores"
+  asset_classes:
+    - class: "Land"
+      consol_gross: CS11FAGZZZ00
+      consol_ad: null
+      opening_gross: 453.77
+      additions: 66.64
+      disposals: 0.00
+      closing_gross: 520.41
+      opening_ad: 0.00
+      depreciation_for_year: 0.00
+      withdrawn_on_disposals: 0.00
+      closing_ad: 0.00
+      net_carrying_value: 520.41
+    - class: "Buildings"
+      consol_gross: CS11FBGZZZ00
+      consol_ad: CS11FBAZZZ00
+      opening_gross: 1057.52
+      additions: 35.89
+      disposals: 2.51
+      closing_gross: 1090.90
+      opening_ad: 349.22
+      depreciation_for_year: 40.94
+      withdrawn_on_disposals: 2.27
+      closing_ad: 387.89
+      net_carrying_value: 703.01
+    - class: "Plant & Machinery"
+      consol_gross: CS11FJGZZZ00
+      consol_ad: CS11FJAZZZ00
+      opening_gross: 5114.63
+      additions: 580.95
+      disposals: 90.28
+      closing_gross: 5605.30
+      opening_ad: 3396.08
+      depreciation_for_year: 343.74
+      withdrawn_on_disposals: 79.62
+      closing_ad: 3660.20
+      net_carrying_value: 1945.10
+    - class: "Furniture & Fixtures"
+      consol_gross: CS11FGGZZZ00
+      consol_ad: CS11FGAZZZ00
+      opening_gross: 154.54
+      additions: 35.24
+      disposals: 0.14
+      closing_gross: 189.64
+      opening_ad: 88.56
+      depreciation_for_year: 19.25
+      withdrawn_on_disposals: 0.11
+      closing_ad: 107.70
+      net_carrying_value: 81.94
+    - class: "Vehicles"
+      consol_gross: CS11FKGZZZ00
+      consol_ad: CS11FKAZZZ00
+      opening_gross: 60.03
+      additions: 275.36
+      disposals: 7.86
+      closing_gross: 327.53
+      opening_ad: 37.07
+      depreciation_for_year: 26.92
+      withdrawn_on_disposals: 7.75
+      closing_ad: 56.24
+      net_carrying_value: 271.29
+    - class: "Office Equipment"
+      consol_gross: CS11FIGZZZ00
+      consol_ad: CS11FIAZZZ00
+      opening_gross: 265.42
+      additions: 56.87
+      disposals: 7.22
+      closing_gross: 315.07
+      opening_ad: 194.98
+      depreciation_for_year: 40.47
+      withdrawn_on_disposals: 7.12
+      closing_ad: 228.33
+      net_carrying_value: 86.74
+    - class: "Right of Use Asset"
+      consol_gross: CS11RBGZZZ00
+      consol_ad: CS11RBAZZZ00
+      opening_gross: 700.19
+      additions: 144.91
+      disposals: 388.70
+      closing_gross: 456.40
+      opening_ad: 298.01
+      depreciation_for_year: 79.70
+      withdrawn_on_disposals: 193.04
+      closing_ad: 184.67
+      net_carrying_value: 271.73
+  totals:
+    opening_gross: 7806.10
+    additions: 1195.86
+    disposals: 496.71
+    closing_gross: 8505.25
+    opening_ad: 4363.92
+    depreciation_for_year: 551.02
+    withdrawn_on_disposals: 289.91
+    closing_ad: 4625.03
+    net_ppe: 3880.22
+
+# CWIP ageing (Note 2 continuation)
+cwip_ageing:
+  period_label: "FY2024-25"
+  unit: "Rs. Crores"
+  consol_code: CS11CAGZZZ00
+  buckets:
+    - category: "Projects in progress"
+      less_than_1yr: 496.91
+      one_to_two_yr: 109.44
+      two_to_three_yr: 16.90
+      more_than_three_yr: 18.79
+      total: 642.04
+
+# ======================================================================
+# Trade Receivables Ageing (Note 7) — Liability/CA Domain Agent → Ageing Primitive
+# ======================================================================
+tr_ageing:
+  period_label: "FY2024-25"
+  unit: "Rs. Crores"
+  as_at: "31-03-2025"
+  buckets:
+    - category: "Undisputed — considered good"
+      less_than_6m: 1060.26
+      six_to_12m: 168.55
+      one_to_2yr: 40.84
+      two_to_3yr: 4.38
+      more_than_3yr: 6.03
+      total: 1280.06
+    - category: "Undisputed — significant credit risk"
+      less_than_6m: 0.00
+      six_to_12m: 0.00
+      one_to_2yr: 0.00
+      two_to_3yr: 0.00
+      more_than_3yr: 0.00
+      total: 0.00
+    - category: "Undisputed — credit-impaired"
+      less_than_6m: 0.00
+      six_to_12m: 0.00
+      one_to_2yr: 0.00
+      two_to_3yr: 0.00
+      more_than_3yr: 0.00
+      total: 0.00
+    - category: "Disputed — considered good"
+      less_than_6m: 0.00
+      six_to_12m: 0.00
+      one_to_2yr: 0.00
+      two_to_3yr: 0.00
+      more_than_3yr: 0.00
+      total: 0.00
+    - category: "Disputed — credit-impaired"
+      less_than_6m: 1.09
+      six_to_12m: 0.21
+      one_to_2yr: 2.70
+      two_to_3yr: 1.66
+      more_than_3yr: 23.94
+      total: 29.60
+    - category: "Disputed — significant credit risk"
+      less_than_6m: 0.00
+      six_to_12m: 0.00
+      one_to_2yr: 0.00
+      two_to_3yr: 0.00
+      more_than_3yr: 0.00
+      total: 0.00
+  grand_total: 1309.66
+  allowance_for_ecl: 29.60
+  net_carrying_value: 1280.06
+
+# ======================================================================
+# Borrowings detail (Note 14 + 17) — Liability Agent → Maturity + FV Hierarchy primitives
+# ======================================================================
+borrowings:
+  period_label: "FY2024-25"
+  unit: "Rs. Crores"
+  loans:
+    - description: "Non-Convertible Debentures (Unsecured)"
+      type: long_term
+      security: unsecured
+      carrying_value: 124.93
+      maturity_month: "Mar 2026"
+      frequency: "End of Tenure"
+      remaining_instalments: 1
+      level: 2
+    - description: "Term loan from Bank - I (HDFC)"
+      type: long_term
+      security: unsecured
+      carrying_value: 289.98
+      maturity_month: "Mar 2027"
+      frequency: "Quarterly"
+      remaining_instalments: 8
+      level: 2
+    - description: "Term loan from Bank - II"
+      type: long_term
+      security: unsecured
+      carrying_value: 46.46
+      maturity_month: "Mar 2026"
+      frequency: "Quarterly"
+      remaining_instalments: 4
+      level: 2
+    - description: "Term loan from Bank - III"
+      type: long_term
+      security: unsecured
+      carrying_value: 104.17
+      maturity_month: "Jul 2026"
+      frequency: "Quarterly"
+      remaining_instalments: 6
+      level: 2
+    - description: "State-owned Corporation Deferred Payment"
+      type: long_term
+      security: secured
+      carrying_value: 10.11
+      maturity_month: "Apr 2030"
+      frequency: "Specific Period"
+      remaining_instalments: 2
+      level: 2
+    - description: "Other long-term loans (aggregated)"
+      type: long_term
+      security: mixed
+      carrying_value: 258.86
+      maturity_month: "Various"
+      frequency: "Various"
+      remaining_instalments: 0
+      level: 2
+    - description: "Cash Credit from Bank"
+      type: short_term
+      security: unsecured
+      carrying_value: 450.00
+      maturity_month: "Within 12m"
+      frequency: "On demand"
+      remaining_instalments: 0
+      level: 2
+    - description: "Short-term loan from Bank"
+      type: short_term
+      security: unsecured
+      carrying_value: 300.43
+      maturity_month: "Within 12m"
+      frequency: "Bullet"
+      remaining_instalments: 1
+      level: 2
+    - description: "Current maturities of long-term debt"
+      type: short_term
+      security: unsecured
+      carrying_value: 150.00
+      maturity_month: "Within 12m"
+      frequency: "Quarterly"
+      remaining_instalments: 4
+      level: 2
+  totals:
+    long_term_total: 834.51
+    short_term_total: 900.43
+    grand_total: 1734.94
+
+# ======================================================================
+# Related Party Transactions (stub, Note 36) — for RPT Primitive demo
+# ======================================================================
+related_parties:
+  period_label: "FY2024-25"
+  unit: "Rs. Crores"
+  transactions:
+    - party: "TVS Holdings Ltd (Holding Company)"
+      nature: "Dividend paid"
+      amount: 475.10
+    - party: "TVS Credit Services Ltd (Subsidiary)"
+      nature: "Services availed"
+      amount: 42.80
+    - party: "Sundaram Auto Components Ltd (Subsidiary)"
+      nature: "Purchase of components"
+      amount: 1842.20

@@ -1,0 +1,70 @@
+consol_code,amount,scale,note
+# Consol-code-level Trial Balance for TVS Motors Standalone FY24-25 (as at 31-Mar-2025).
+# Derived from the Balance Sheet, P&L, and Note 2/5/14 disclosures in the official FS.
+# Sign convention: assets & expenses +ve; liabilities, equity & revenue -ve.
+# Amounts in Rs. Crores.
+# -------- NOTE 2 : Property Plant & Equipment --------
+CS11FAGZZZ00,520.41,crore,Land gross
+CS11FBGZZZ00,1090.90,crore,Buildings gross (closing)
+CS11FBAZZZ00,-387.89,crore,Buildings accum dep (closing)
+CS11FJGZZZ00,5605.30,crore,Plant & Machinery gross (closing)
+CS11FJAZZZ00,-3660.20,crore,Plant & Machinery accum dep (closing)
+CS11FGGZZZ00,189.64,crore,Furniture & Fixtures gross (closing)
+CS11FGAZZZ00,-107.70,crore,Furniture & Fixtures accum dep (closing)
+CS11FKGZZZ00,327.53,crore,Vehicles gross (closing)
+CS11FKAZZZ00,-56.24,crore,Vehicles accum dep (closing)
+CS11FIGZZZ00,315.07,crore,Office Equipment gross (closing)
+CS11FIAZZZ00,-228.33,crore,Office Equipment accum dep (closing)
+CS11RBGZZZ00,456.40,crore,Right-of-Use Asset gross
+CS11RBAZZZ00,-184.67,crore,ROU accum dep
+CS11CAGZZZ00,642.04,crore,Capital Work-in-Progress (CWIP)
+# Intangibles (Note 2 continuation)
+CS11IBGZZZ00,290.05,crore,Computer Software gross
+CS11IBAZZZ00,-221.47,crore,Software amortization
+CS11ICGZZZ00,960.23,crore,Design/Patents gross
+CS11ICAZZZ00,-562.67,crore,Design/Patents amortization
+# -------- NOTE 7 : Trade Receivables --------
+CA07TRGZZZ00,1309.66,crore,Trade Receivables gross
+CA07TRPZZZ00,-29.60,crore,Allowance for Expected Credit Loss
+# -------- NOTE 14 & 17 : Borrowings --------
+NL14BLZZZZ00,-834.51,crore,Non-current (long-term) borrowings
+CL17BSZZZZ00,-900.43,crore,Current (short-term) borrowings
+# -------- Other BS items needed for ratios --------
+CA06INVZZZZ0,1725.76,crore,Inventories
+CA08CBZZZZZ00,293.56,crore,Cash & Cash Equivalents
+CA09BBZZZZZ00,264.77,crore,Bank balances (other)
+CA10OFAZZZZ00,97.55,crore,Other current financial assets
+CA11OCAZZZZ00,1186.98,crore,Other current assets
+CA03NCIZZZZZ0,9038.23,crore,Non-current Investments
+CA03CIZZZZZZ0,233.19,crore,Current Investments
+CA05OFAZZZZ00,28.00,crore,Other non-current financial assets
+CA05ONCAZZZZ0,229.61,crore,Other non-current assets
+# Intangible assets under development
+CS11CDGZZZ00,596.78,crore,Intangible assets under development
+# -------- Equity --------
+CE12EQZZZZZZ0,-47.51,crore,Equity Share Capital
+CE13OEZZZZZZ0,-9889.14,crore,Other Equity / Reserves
+# -------- Current liabilities --------
+CL18TPMZZZZ00,-37.21,crore,Trade Payables MSME
+CL18TPOZZZZ00,-6116.45,crore,Trade Payables Others
+CL19OFLZZZZ00,-310.92,crore,Other current financial liabilities
+CL20OCLZZZZ00,-754.31,crore,Other current liabilities
+CL15PRZZZZZZ0,-184.13,crore,Current provisions
+CL15TXZZZZZ00,-37.40,crore,Current tax liabilities
+NL14LLZZZZZ00,-192.63,crore,Non-current lease liabilities
+CL17LLZZZZZ00,-108.39,crore,Current lease liabilities
+NL15PRZZZZZZ0,-255.94,crore,Non-current provisions
+NL16DTZZZZZ00,-265.92,crore,Deferred tax liabilities (net)
+NL16ONLZZZZ00,-28.00,crore,Other non-current liabilities
+# -------- P&L for FY25 --------
+CP21RVZZZZZ00,-36251.32,crore,Revenue from operations
+CP22OIZZZZZZ0,-58.01,crore,Other income
+CP23RMZZZZZZ0,25542.35,crore,Cost of materials consumed
+CP23PSZZZZZZ0,406.73,crore,Purchase of stock-in-trade
+CP23CIZZZZZZ0,-188.43,crore,Changes in inventories
+CP24EBZZZZZZ0,1970.26,crore,Employee benefits expense
+CP25FCZZZZZZ0,138.66,crore,Finance costs
+CP26DPZZZZZZ0,744.60,crore,Depreciation & amortisation
+CP27OEZZZZZZ0,4066.37,crore,Other expenses
+CP28CTZZZZZZ0,867.67,crore,Current tax expense
+CP28DTZZZZZZ0,50.58,crore,Deferred tax expense
