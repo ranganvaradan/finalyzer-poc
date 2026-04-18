@@ -23,8 +23,13 @@ def health() -> dict:
 
 
 @app.post("/seed")
-def seed_endpoint(entity: str = "TVS", period: str = "Mar25") -> dict:
-    counts = bootstrap(entity, "TVS Motor Company Limited", period, 2025)
+def seed_endpoint(
+    entity: str = "TVS",
+    name: str = "TVS Motor Company Limited",
+    period: str = "Mar25",
+    year: int = 2025,
+) -> dict:
+    counts = bootstrap(entity, name, period, year)
     return {"seeded": counts}
 
 

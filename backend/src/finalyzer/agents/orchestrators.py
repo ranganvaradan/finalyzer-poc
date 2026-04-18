@@ -6,7 +6,15 @@ from typing import Any
 
 from .. import fact_store as fs
 from ..db import session_scope
-from ..models import DisclosurePattern, GLAccount, NarrativeTemplate, QualityFinding
+from ..models import (
+    AgentRun,
+    ComputedFact,
+    DisclosurePattern,
+    GLAccount,
+    NarrativeTemplate,
+    QualityFinding,
+    TextualFact,
+)
 from .base import AgentContext, BaseAgent, run_agent
 from .domain import (
     AssetDomainAgent,
@@ -52,6 +60,15 @@ class PeriodOrchestrator(BaseAgent):
     tier = 1
 
     def run(self, ctx: AgentContext) -> dict[str, Any]:
+        # Idempotency: clear derived rows for this entity/period so repeat runs
+        # don't accumulate stale QualityFindings, AgentRuns, TextualFacts, or
+        # ComputedFacts in downstream outputs.
+        with session_scope() as s:
+            for model in (QualityFinding, AgentRun, TextualFact, ComputedFact):
+                s.query(model).filter_by(
+                    entity_id=ctx.entity_id, period_id=ctx.period_id
+                ).delete()
+
         asset = run_agent(AssetDomainAgent(), ctx)
         tr = run_agent(TRDomainAgent(), ctx)
         borrow = run_agent(BorrowDomainAgent(), ctx)
