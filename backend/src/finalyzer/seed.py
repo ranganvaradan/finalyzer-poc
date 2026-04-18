@@ -10,7 +10,7 @@ import csv
 import yaml
 
 from .audit import audit
-from .config import PROJECT_ROOT
+from .config import settings
 from .db import session_scope
 from .models import (
     Entity,
@@ -21,7 +21,7 @@ from .models import (
     TBFact,
 )
 
-DATA_DIR = PROJECT_ROOT / "data"
+DATA_DIR = settings.data_dir
 
 
 def _infer_note_no(grouping_label: str, l3: str, l4: str) -> int | None:

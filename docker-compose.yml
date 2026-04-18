@@ -1,5 +1,23 @@
-# Optional Postgres. Default dev uses SQLite — docker-compose is for parity with prod architecture.
 services:
+  app:
+    build: .
+    image: finalyzer-poc:latest
+    ports:
+      - "8000:8000"
+    environment:
+      LLM_MODE: ${LLM_MODE:-mock}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      # Uncomment for Postgres:
+      # DATABASE_URL: postgresql+psycopg2://finalyzer:finalyzer@postgres:5432/finalyzer
+    volumes:
+      - appdata:/data
+      - appout:/app/out
+    restart: unless-stopped
+    # depends_on:
+    #   postgres:
+    #     condition: service_healthy
+
+  # Optional Postgres. Default dev uses SQLite; uncomment + set DATABASE_URL above to use.
   postgres:
     image: postgres:16-alpine
     environment:
@@ -15,6 +33,9 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+    profiles: ["postgres"]   # only starts with: docker compose --profile postgres up
 
 volumes:
   pgdata:
+  appdata:
+  appout:
